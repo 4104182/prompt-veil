@@ -20,4 +20,15 @@ assert.equal(mask('ordinary text').total,0)
 assert.equal(restore('[[PV_PAN_9]]',new Map()),'[[PV_PAN_9]]')
 assert.throws(()=>mask(' '))
 assert.throws(()=>mask('x'.repeat(100001)))
+// ReDoS regression checks: unanchored EMAIL/UPI patterns must stay linear on adversarial inputs.
+for(const adversarial of ['a'.repeat(90000)+'!','a@'+'a.'.repeat(25000),'a@a.'.repeat(10000)+'!']){
+  const t0=Date.now()
+  mask(adversarial)
+  const elapsed=Date.now()-t0
+  assert.ok(elapsed<500,'Expected linear mask() time, got '+elapsed+'ms')
+}
+assert.equal(mask('foo.bar@sub.example.co.uk').output,'[[PV_EMAIL_1]]')
+assert.equal(mask('a%b@c.com').output,'[[PV_EMAIL_1]]')
+assert.equal(mask('(user@example.org)').output,'([[PV_EMAIL_1]])')
+assert.equal(mask('a@b.c.com').output,'[[PV_EMAIL_1]]')
 console.log('All checks passed.')

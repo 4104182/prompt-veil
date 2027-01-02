@@ -1,12 +1,12 @@
 'use strict'
 // Prioritize whole identifiers over overlapping fragments. No lookups or validation.
 const patterns = [
-  ['EMAIL', /[\w.%+%-]+@[\w.-]+\.[a-z]{2,}/gi],
+  ['EMAIL', /(?<![\w.%+-])[\w.%+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi],
   ['GSTIN', /\b\d{2}[a-z]{5}\d{4}[a-z][a-z0-9]Z[a-z0-9]\b/gi],
   ['PAN', /\b[a-z]{5}\d{4}[a-z]\b/gi],
   ['PHONE', /(?:\+91[ -]?|\b91[ -]?)[6-9]\d{4}[ -]?\d{5}\b|\b[6-9]\d{4}[ -]?\d{5}\b/g],
   ['ID12', /\b\d{4}[ -]?\d{4}[ -]?\d{4}\b/g],
-  ['UPI', /[\w.-]+@[a-z][\w-]*/gi]
+  ['UPI', /(?<![\w.-])[\w.-]+@[a-z][\w-]*/gi]
 ]
 function mask(text, custom=''){
   if(!text.trim()) throw Error('Enter some text to review.')
